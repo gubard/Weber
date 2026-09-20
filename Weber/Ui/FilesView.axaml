@@ -6,14 +6,17 @@
              xmlns:ip="https://github.com/MahApps/IconPacks.Avalonia"
              xmlns:dm="clr-namespace:Weber.Models"
              xmlns:s="clr-namespace:Inanna.Services;assembly=Inanna"
+             xmlns:markup="clr-namespace:FluentIcons.Avalonia.Fluent.Markup;assembly=FluentIcons.Avalonia.Fluent"
+             xmlns:fluent="clr-namespace:FluentIcons.Avalonia.Fluent;assembly=FluentIcons.Avalonia.Fluent"
+             xmlns:converters="clr-namespace:Inanna.Converters;assembly=Inanna"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Weber.Ui.FilesView"
              x:DataType="ui:FilesViewModel">
     <Grid RowDefinitions="Auto,*,Auto" ColumnDefinitions="*,*">
         <StackPanel Grid.ColumnSpan="2" Classes="align-left-top horizontal">
-            <Button Content="{ip:MaterialDesign Delete}"
+            <Button Content="{markup:SymbolIcon Delete}"
                     Command="{Binding DeleteFileCommand}" />
-            <Button Content="{ip:MaterialDesign Download}"
+            <Button Content="{markup:SymbolIcon ArrowDownload}"
                     Command="{Binding DownloadCommand}" />
             <TextBlock Classes="align-center" Text="{Binding SelectedFile.Name}" />
         </StackPanel>
@@ -21,23 +24,23 @@
         <Panel Grid.Row="1" Grid.ColumnSpan="2">
             <Image Classes="align-stretch"
                    Source="{Binding SelectedFile.Image}"
-                   IsVisible="{Binding SelectedFile.Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static dm:FileObjectNotifyType.Image}}" />
-            <ip:PackIconMaterialDesign Classes="align-stretch s-nan"
-                                       Kind="PictureAsPdf"
-                                       IsVisible="{Binding SelectedFile.Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static dm:FileObjectNotifyType.Pdf}}" />
-            <ip:PackIconMaterialDesign Classes="align-stretch s-nan"
-                                       Kind="FileCopy"
-                                       IsVisible="{Binding SelectedFile.Type, Converter={x:Static s:IsValueConverter.Instance}, ConverterParameter={x:Static dm:FileObjectNotifyType.Unknown}}" />
+                   IsVisible="{Binding SelectedFile.Type, Converter={x:Static converters:IsValueConverter.Instance}, ConverterParameter={x:Static dm:FileObjectNotifyType.Image}}" />
+            <fluent:SymbolIcon Classes="align-stretch s-nan"
+                           Symbol="DocumentPdf"
+                           IsVisible="{Binding SelectedFile.Type, Converter={x:Static converters:IsValueConverter.Instance}, ConverterParameter={x:Static dm:FileObjectNotifyType.Pdf}}" />
+            <fluent:SymbolIcon Classes="align-stretch s-nan"
+                               Symbol="Copy"
+                           IsVisible="{Binding SelectedFile.Type, Converter={x:Static converters:IsValueConverter.Instance}, ConverterParameter={x:Static dm:FileObjectNotifyType.Unknown}}" />
         </Panel>
 
         <Button Grid.Row="2"
                 Classes="align-stretch"
-                Content="{ip:MaterialDesign ArrowLeft}"
+                Content="{markup:SymbolIcon ArrowLeft}"
                 Command="{Binding PreviousFileCommand}" />
         <Button Grid.Row="2"
                 Grid.Column="1"
                 Classes="align-stretch"
-                Content="{ip:MaterialDesign ArrowRight}"
+                Content="{markup:SymbolIcon ArrowRight}"
                 Command="{Binding NextFileCommand}" />
     </Grid>
 </UserControl>
