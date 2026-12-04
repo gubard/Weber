@@ -11,7 +11,6 @@ using Gaia.Services;
 using Inanna.Helpers;
 using Inanna.Models;
 using Inanna.Services;
-using Inanna.Ui;
 using Weber.Models;
 using Weber.Services;
 
@@ -121,11 +120,13 @@ public sealed partial class FilesViewModel : ViewModelBase
                         SelectedFile = index > 0 ? _files[index - 1] : _files[0];
                     }
 
-                    return await _fileStorageUiService.PostAsync(
-                        Guid.NewGuid(),
-                        new() { Deletes = [id] },
-                        c
-                    );
+                    return (
+                        await _fileStorageUiService.PostAsync(
+                            Guid.NewGuid(),
+                            new() { Deletes = [id] },
+                            c
+                        )
+                    ).ToResult();
                 });
 
                 var button = new DialogButton(

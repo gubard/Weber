@@ -74,7 +74,7 @@ public sealed partial class FileObjectNotify
     private FileObjectNotifyStatus _status;
 
     [ObservableProperty]
-    private string _hash;
+    private string _hash = string.Empty;
 
     private void UpdateImage()
     {

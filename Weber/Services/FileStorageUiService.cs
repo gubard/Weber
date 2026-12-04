@@ -1,6 +1,6 @@
 using System.Threading;
 using System.Threading.Tasks;
-using Gaia.Services;
+using Gaia.Models;
 using Inanna.Services;
 using Neotoma.Contract.Models;
 using Neotoma.Contract.Services;
@@ -30,12 +30,17 @@ public sealed class FileStorageUiService(
     >(httpService, dbService, uiCache, navigator, serviceName, statusBarService, factory),
         IFileStorageUiService
 {
-    protected override async ValueTask<IValidationErrors> RefreshServiceCore(CancellationToken ct)
+    protected override async ValueTask<Result> RefreshServiceCore(CancellationToken ct)
     {
         var request = new NeotomaGetRequest { IsGetAll = true };
-        var response = await DbService.GetAsync(request, ct);
+        var result = await DbService.GetAsync(request, ct);
+
+        if (!result.TryGet(out var response, out var error))
+        {
+            return error;
+        }
         await UiCache.UpdateAsync(response, ct);
 
-        return response;
+        return Result.Ok;
     }
 }
