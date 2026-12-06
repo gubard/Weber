@@ -33,7 +33,7 @@ public sealed class FileStorageUiService(
     protected override async ValueTask<Result> RefreshServiceCore(CancellationToken ct)
     {
         var request = new NeotomaGetRequest { IsGetAll = true };
-        var result = await DbService.GetAsync(request, ct);
+        var result = await GetAsync(request, ct);
 
         if (!result.TryGet(out var response, out var error))
         {
